@@ -8537,3 +8537,80 @@ body::before {
         transition: none;
     }
 }
+
+
+/* =====================================================================
+   PRESS FEEDBACK + REDUCED-TRANSPARENCY / MORE-CONTRAST FALLBACKS (v=57)
+   ===================================================================== */
+
+/* Instant press feedback on everything tappable that did not already have it
+   (.btn has its own :active rule). Uses the standalone `scale` property, not
+   `transform`, so it stacks on top of the transforms these elements already
+   use (mobile drawer stagger, floating-button bounce) instead of replacing
+   them. Hover-only effects do nothing on a phone; this is the "I pressed it"
+   signal. Under prefers-reduced-motion the global rule above makes it snap
+   with no animation. */
+.nav-btn:active,
+.nav-prayer:active,
+.mobile-menu-toggle:active,
+.dropdown-item:active,
+.give-chip:active,
+.pillar-link:active,
+.dir-link:active,
+.copy-btn:active,
+.plan-thumb:active,
+.messaging-btn:active,
+.footer-social-link:active,
+.floating-btn:active {
+    scale: 0.97;
+}
+
+/* People who set "Reduce transparency" (or ask for more contrast) get solid
+   panels instead of see-through blurred glass, so text never sits on a
+   shifting pattern. Colours are the existing glass tints flattened onto the
+   navy page background. The `:is()` wrapper only raises specificity so these
+   win over the page-specific dark-theme rules above. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    :is(.dropdown-menu, .prayer-panel, .next-prayer-banner, .prayer-time-card,
+        .programme-card, .staff-card, .student-info-card, .alumni-card,
+        .value-item, .footer-card):is(*, *.x, *.y) {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    :is(.programme-card, .staff-card, .student-info-card, .alumni-card,
+        .value-item, .footer-card):is(*, *.x, *.y) {
+        background-image: none;
+        background-color: #0e2a4a;
+    }
+
+    .prayer-panel:is(*, *.x, *.y) {
+        background-color: #0b2747;
+    }
+
+    .prayer-time-card:is(*, *.x, *.y) {
+        background-color: #102e4e;
+    }
+
+    :is(.next-prayer-banner, .prayer-time-card.is-next):is(*, *.x, *.y) {
+        background-color: #2b3a45;
+    }
+}
+
+/* "Increase contrast": brighter secondary text, firmer borders, and the faint
+   calligraphy watermark off so nothing sits behind the words. */
+@media (prefers-contrast: more) {
+    :root {
+        --muted: #d3e0f0;
+        --line: rgba(150, 205, 245, 0.5);
+    }
+
+    body::before {
+        opacity: 0;
+    }
+
+    :is(.prayer-panel, .programme-card, .staff-card, .student-info-card,
+        .alumni-card, .value-item, .footer-card):is(*, *.x, *.y) {
+        border-color: rgba(150, 205, 245, 0.7);
+    }
+}
