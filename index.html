@@ -61,8 +61,8 @@
     <meta name="msapplication-TileImage" content="apple-touch-icon.png">
     <meta name="msapplication-TileColor" content="#0056b3">
     
-    <link rel="preload" href="css/styles.min.css?v=57" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="css/styles.min.css?v=57"></noscript>
+    <link rel="preload" href="css/styles.min.css?v=58" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="css/styles.min.css?v=58"></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -2268,26 +2268,45 @@
 
 
 
-    <!-- Floating Action Buttons -->
+    <!-- Floating contact button: one round button that opens Call / Email / WhatsApp -->
     <div class="floating-actions" role="region" aria-label="Quick contact">
-        <a href="https://wa.me/2348145318366?text=Assalamu%20Alaikum.%20I%20would%20like%20to%20know%20more%20about%20Markazul%20Uloom." target="_blank" class="floating-btn floating-whatsapp" aria-label="Chat with us on WhatsApp" title="Chat with us on WhatsApp">
-            <svg viewBox="0 0 24 24" fill="currentColor" style="width: 24px; height: 24px;">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.051 3.488"/>
+        <button type="button" class="fab-toggle" aria-expanded="false" aria-controls="fab-menu" aria-label="Contact us">
+            <svg class="fab-icon-chat" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-4.4 3.3A.6.6 0 0 1 3.6 20.8V18H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 5.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Zm5 0a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Zm5 0a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Z"/>
             </svg>
-        </a>
-        <a href="mailto:markazululoomalagbado40@gmail.com?subject=Inquiry%20about%20Markazul%20Uloom&body=Assalamu%20Alaikum.%20I%20would%20like%20to%20know%20more%20about%20your%20programs%20and%20services." class="floating-btn floating-email" aria-label="Send us an email" title="Send us an email">
-            <svg viewBox="0 0 24 24" fill="currentColor" style="width: 24px; height: 24px;">
-                <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-.904.732-1.636 1.636-1.636h.91L12 10.09l9.455-6.269h.909c.904 0 1.636.732 1.636 1.636Z"/>
+            <svg class="fab-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <path d="M6 6l12 12M18 6L6 18"/>
             </svg>
-        </a>
-        <a href="tel:+2348145318366" class="floating-btn floating-phone" aria-label="Call us" title="Call us">
-            <svg viewBox="0 0 24 24" fill="currentColor" style="width: 24px; height: 24px;">
-                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
-            </svg>
-        </a>
+        </button>
+        <div class="fab-menu" id="fab-menu">
+            <a href="tel:+2348145318366" class="fab-link" aria-label="Call us">
+                <span class="fab-label" aria-hidden="true">Call</span>
+                <span class="floating-btn floating-phone" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" style="width: 24px; height: 24px;">
+                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                </span>
+            </a>
+            <a href="mailto:markazululoomalagbado40@gmail.com?subject=Inquiry%20about%20Markazul%20Uloom&body=Assalamu%20Alaikum.%20I%20would%20like%20to%20know%20more%20about%20your%20programs%20and%20services." class="fab-link" aria-label="Send us an email">
+                <span class="fab-label" aria-hidden="true">Email</span>
+                <span class="floating-btn floating-email" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" style="width: 24px; height: 24px;">
+                        <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-.904.732-1.636 1.636-1.636h.91L12 10.09l9.455-6.269h.909c.904 0 1.636.732 1.636 1.636Z"/>
+                    </svg>
+                </span>
+            </a>
+            <a href="https://wa.me/2348145318366?text=Assalamu%20Alaikum.%20I%20would%20like%20to%20know%20more%20about%20Markazul%20Uloom." target="_blank" rel="noopener" class="fab-link" aria-label="Chat with us on WhatsApp">
+                <span class="fab-label" aria-hidden="true">WhatsApp</span>
+                <span class="floating-btn floating-whatsapp" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" style="width: 24px; height: 24px;">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.051 3.488"/>
+                    </svg>
+                </span>
+            </a>
+        </div>
     </div>
 
-    <script src="./js/script.min.js?v=57" defer></script>
+    <script src="./js/script.min.js?v=58" defer></script>
 </body>
 </html>
 

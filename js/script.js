@@ -647,7 +647,38 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!footer || !floating || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(([entry]) => {
         floating.classList.toggle('is-hidden', entry.isIntersecting);
+        // Don't leave the Call / Email / WhatsApp options open behind the footer.
+        if (entry.isIntersecting) floating.dispatchEvent(new Event('fab:close'));
     }, { threshold: 0.15 }).observe(footer);
+});
+
+// One round contact button that opens Call / Email / WhatsApp (three always-on
+// circles covered text on phones). A plain disclosure: the button keeps focus,
+// Escape or a tap elsewhere closes it, and choosing an option closes it too.
+document.addEventListener('DOMContentLoaded', () => {
+    const wrap = document.querySelector('.floating-actions');
+    const toggle = wrap && wrap.querySelector('.fab-toggle');
+    if (!toggle) return;
+
+    const setOpen = (open, returnFocus) => {
+        wrap.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        if (!open && returnFocus) toggle.focus();
+    };
+
+    toggle.addEventListener('click', () => setOpen(!wrap.classList.contains('is-open')));
+    wrap.querySelectorAll('.fab-link').forEach((link) => {
+        link.addEventListener('click', () => setOpen(false));
+    });
+    wrap.addEventListener('fab:close', () => setOpen(false));
+    document.addEventListener('pointerdown', (e) => {
+        if (!wrap.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && wrap.classList.contains('is-open')) {
+            setOpen(false, wrap.contains(document.activeElement));
+        }
+    });
 });
 
 // On phones some long card lists are swipeable rows. A row that scrolls must be
