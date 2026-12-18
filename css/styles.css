@@ -8614,3 +8614,157 @@ body::before {
         border-color: rgba(150, 205, 245, 0.7);
     }
 }
+
+
+/* =====================================================================
+   SINGLE CONTACT BUTTON + GEOMETRIC HEADING ORNAMENT (v=58)
+   ===================================================================== */
+
+/* One round button that opens Call / Email / WhatsApp. The three always-on
+   circles covered text on phones. DOM order is toggle, then menu; the
+   container is column-reverse so the toggle sits at the bottom corner and
+   the options open upward, with Tab order still following reading order. */
+.floating-actions {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.fab-toggle {
+    width: 56px;
+    height: 56px;
+    border: 0;
+    border-radius: 50%;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    background: var(--gold);
+    color: var(--navy-950);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fab-toggle svg {
+    grid-area: 1 / 1;
+    width: 26px;
+    height: 26px;
+    transition: opacity 0.2s ease, rotate 0.25s ease, scale 0.25s ease;
+}
+
+.fab-toggle .fab-icon-close {
+    opacity: 0;
+    rotate: -90deg;
+    scale: 0.6;
+}
+
+.fab-toggle[aria-expanded="true"] .fab-icon-chat {
+    opacity: 0;
+    rotate: 90deg;
+    scale: 0.6;
+}
+
+.fab-toggle[aria-expanded="true"] .fab-icon-close {
+    opacity: 1;
+    rotate: 0deg;
+    scale: 1;
+}
+
+@media (hover: hover) {
+    .fab-toggle:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+}
+
+.fab-toggle:active {
+    scale: 0.95;
+}
+
+.fab-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+/* Closed: faded, nudged down and out of the tab order. Open uses
+   `visibility: inherit` (not `visible`) so the footer / drawer rules that
+   hide .floating-actions also hide the options. */
+.fab-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 10px;
+    scale: 0.9;
+    transform-origin: right bottom;
+    transition: opacity 0.2s ease, translate 0.22s ease, scale 0.22s ease, visibility 0s linear 0.22s;
+}
+
+.floating-actions.is-open .fab-link {
+    opacity: 1;
+    visibility: inherit;
+    translate: 0 0;
+    scale: 1;
+    /* one delay per property (opacity, translate, scale, visibility): the
+       fade is staggered, but the link becomes focusable at once so a
+       keyboard user's first Tab always lands on the first option */
+    transition-delay: var(--fab-d, 0s), var(--fab-d, 0s), var(--fab-d, 0s), 0s;
+}
+
+/* the option nearest the button appears first */
+.floating-actions.is-open .fab-link:nth-child(2) { --fab-d: 0.04s; }
+.floating-actions.is-open .fab-link:nth-child(1) { --fab-d: 0.08s; }
+
+.fab-menu .floating-btn {
+    width: 48px;
+    height: 48px;
+    animation: none;
+}
+
+.fab-label {
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(4, 18, 37, 0.94);
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.fab-link:active .floating-btn {
+    scale: 0.95;
+}
+
+@media (max-width: 768px) {
+    .fab-toggle {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+/* Heading ornament: a thin line, two dots and an eight-point star (two
+   overlapping squares, the traditional khatam), gold fading to azure, in
+   place of the plain 100x4px bar. Drawn as a data-URI SVG so it costs no
+   extra request. Gradients use userSpaceOnUse because the lines are
+   zero-height (objectBoundingBox gradients don't paint on them). */
+.section-title::after {
+    width: 132px;
+    height: 16px;
+    margin: 1.1rem auto;
+    border-radius: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 16' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='a' gradientUnits='userSpaceOnUse' x1='2' x2='52'%3E%3Cstop offset='0' stop-color='%231093d8' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23e9b949'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' gradientUnits='userSpaceOnUse' x1='80' x2='130'%3E%3Cstop offset='0' stop-color='%23e9b949'/%3E%3Cstop offset='1' stop-color='%231093d8' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2 8H52' stroke='url(%23a)' stroke-width='1.4' stroke-linecap='round'/%3E%3Cpath d='M80 8H130' stroke='url(%23b)' stroke-width='1.4' stroke-linecap='round'/%3E%3Ccircle cx='56' cy='8' r='1.4' fill='%23e9b949'/%3E%3Ccircle cx='76' cy='8' r='1.4' fill='%23e9b949'/%3E%3Cg stroke='%23e9b949' stroke-width='1.2' stroke-linejoin='round'%3E%3Crect x='61' y='3' width='10' height='10'/%3E%3Crect x='61' y='3' width='10' height='10' transform='rotate(45 66 8)'/%3E%3C/g%3E%3Ccircle cx='66' cy='8' r='1.3' fill='%23e9b949'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* The Mudir heading is left-aligned on desktop: keep its ornament on the left too */
+@media (min-width: 769px) {
+    .imam-content .section-title::after {
+        margin-left: 0;
+    }
+}
